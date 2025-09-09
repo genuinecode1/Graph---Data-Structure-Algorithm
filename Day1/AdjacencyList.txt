@@ -1,0 +1,77 @@
+Code (Adjacency List using vector<vector<int>>)-----------------------------------------------------------
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int V, E;
+    cout << "Enter number of vertices and edges: ";
+    cin >> V >> E;
+
+    // adjacency list
+    vector<vector<int>> adj(V);
+
+    cout << "Enter edges (u v):\n";
+    for (int i = 0; i < E; i++) {
+        int u, v;
+        cin >> u >> v;
+
+        // For undirected graph
+        adj[u].push_back(v);
+        adj[v].push_back(u);
+
+        // If directed graph, remove the second line
+    }
+
+    // Print adjacency list
+    cout << "\nAdjacency List:\n";
+    for (int i = 0; i < V; i++) {
+        cout << i << " -> ";
+        for (int v : adj[i]) {
+            cout << v << " ";
+        }
+        cout << "\n";
+    }
+
+    return 0;
+}
+
+
+
+
+
+Code (Adjacency List using map<int, vector<int>>)------------------------------------------------------------
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int V, E;
+    cout << "Enter number of vertices and edges: ";
+    cin >> V >> E;
+
+    // adjacency list using map
+    map<int, vector<int>> adj;
+
+    cout << "Enter edges (u v):\n";
+    for (int i = 0; i < E; i++) {
+        int u, v;
+        cin >> u >> v;
+
+        // For undirected graph
+        adj[u].push_back(v);
+        adj[v].push_back(u);
+
+        // If directed graph, remove "adj[v].push_back(u)"
+    }
+
+    // Print adjacency list
+    cout << "\nAdjacency List:\n";
+    for (auto &p : adj) {
+        cout << p.first << " -> ";
+        for (int v : p.second) {
+            cout << v << " ";
+        }
+        cout << "\n";
+    }
+
+    return 0;
+}
